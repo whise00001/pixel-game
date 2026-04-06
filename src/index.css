@@ -1,0 +1,132 @@
+/* Pixel style Google Font */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+:root {
+  --bg-color: #111;
+  --text-color: #eee;
+  --primary: #FF0055;
+  --secondary: #00FFCC;
+  --panel-bg: #222;
+  --border-color: #555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'DotGothic16', monospace, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: none; 
+}
+
+/* Base Pixel Container */
+.pixel-box {
+  background-color: var(--panel-bg);
+  border: 4px solid var(--border-color);
+  box-shadow: 
+    inset -4px -4px 0 0 rgba(0,0,0,0.5),
+    inset 4px 4px 0 0 rgba(255,255,255,0.2);
+  padding: 20px;
+  image-rendering: auto;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Pixel Button */
+.pixel-btn {
+  font-family: 'DotGothic16', monospace, sans-serif;
+  background-color: var(--secondary);
+  color: var(--bg-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 
+    4px 4px 0 0 rgba(0,0,0,1),
+    inset -4px -4px 0 0 rgba(0,0,0,0.3),
+    inset 4px 4px 0 0 rgba(255,255,255,0.5);
+  transition: transform 0.1s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 
+    2px 2px 0 0 rgba(0,0,0,1),
+    inset -4px -4px 0 0 rgba(0,0,0,0.3),
+    inset 4px 4px 0 0 rgba(255,255,255,0.5);
+}
+
+.pixel-btn.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Input Field */
+.pixel-input {
+  font-family: 'DotGothic16', monospace, sans-serif;
+  width: 100%;
+  padding: 10px;
+  font-size: 1.2rem;
+  background-color: #000;
+  color: #fff;
+  border: 4px solid var(--border-color);
+  outline: none;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.pixel-input:focus {
+  border-color: var(--secondary);
+}
+
+/* Boss Image Container */
+.boss-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 150px;
+  margin-bottom: 20px;
+}
+
+.boss-image {
+  width: 120px;
+  height: 120px;
+  image-rendering: crisp-edges;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--secondary);
+  animation: blink 1s infinite step-end;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+h1.pixel-title {
+  text-align: center;
+  color: var(--primary);
+  text-shadow: 3px 3px 0 #000;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
